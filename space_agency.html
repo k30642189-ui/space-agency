@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Space Agency — Домашняя</title>
+  <meta name="description" content="Образец сайта в стиле NASA: новости, миссии, галерея и 3D-модели">
+
+  <!-- model-viewer (для 3D превью) -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --accent:#1ea7ff; --muted:#9aa9bf; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#000814 0%,var(--bg) 60%);color:#e6f0ff;line-height:1.45}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#5af4ff);color:#002033;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .search{background:var(--glass);padding:8px;border-radius:10px;display:flex;gap:8px;align-items:center}
+    .search input{background:transparent;border:0;color:inherit;outline:none;width:180px}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:center;margin:18px 0}
+    .hero-left{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px}
+    .eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+    h1{margin:8px 0 6px;font-size:34px}
+    p.lead{color:var(--muted);margin:0 0 16px}
+    .cta{display:flex;gap:10px}
+    .btn{background:var(--accent);padding:10px 14px;border-radius:10px;color:#002033;font-weight:700;text-decoration:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .hero-right{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#07122a,#041021);padding:12px}
+    .stats{display:flex;gap:12px;justify-content:space-between}
+    .stat{flex:1;text-align:center}
+    .stat b{display:block;font-size:18px}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+    .card{background:var(--card);border-radius:10px;padding:14px}
+    .card h3{margin:0 0 8px}
+    .card p{color:var(--muted);margin:0 0 10px;font-size:14px}
+    .card .thumb{height:140px;border-radius:8px;background-size:cover;background-position:center;margin-bottom:10px}
+
+    /* gallery & 3D */
+    .gallery{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+    .gallery .big{height:320px;border-radius:10px;background-image:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;justify-content:center}
+    model-viewer{width:100%;height:320px;background:#000;border-radius:8px}
+
+    footer{margin-top:24px;padding:18px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.search input{width:90px}h1{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <div style="font-weight:700">Space Agency</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Exploration • Science • Discovery</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#news">Новости</a>
+        <a href="#missions">Миссии</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#3d">3D</a>
+        <div class="search" role="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"></circle></svg>
+          <input placeholder="Поиск" aria-label="Поиск" />
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">Актуально</div>
+          <h1>Исследуем космос вместе</h1>
+          <p class="lead">Последние новости миссий, изображения высокой чёткости и интерактивные 3D‑модели космических аппаратов.</p>
+          <div class="cta">
+            <a class="btn" href="#missions">Узнать о миссиях</a>
+            <a class="btn ghost" href="#gallery">Галерея</a>
+          </div>
+          <div style="margin-top:14px;color:var(--muted);font-size:13px">Подписаться: <strong>news@spaceagency.example</strong></div>
+        </div>
+
+        <aside class="hero-right">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="font-weight:700">Оперативная панель</div>
+            <div style="font-size:13px;color:var(--muted)">обновлено: 17 ноября 2025</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>12</b><div style="color:var(--muted);font-size:13px">Активных миссий</div></div>
+            <div class="stat"><b>345</b><div style="color:var(--muted);font-size:13px">Изображений</div></div>
+            <div class="stat"><b>8</b><div style="color:var(--muted);font-size:13px">3D моделей</div></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="font-weight:700;margin-bottom:6px">Быстрые ссылки</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn ghost" href="#">Карта миссий</a>
+              <a class="btn ghost" href="#">Образовательные программы</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="news" class="grid">
+        <div class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=60')"></div>
+          <h3>Новая орбитальная станция: обновление</h3>
+          <p>Команда успешно провела развёртывание модулей. Очередной этап испытаний пройдёт в декабре.</p>
+          <a href="#" style="color:var(--accent);font-weight:700;text-decoration:none">Читать далее →</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=800&q=60')"></div>
+          <h3>Обнаружены признаки водяного льда</h3>
+          <p>Спектрометр показал возможные участки льда в тени кратера — требуется дополнительный анализ.</p>
+          <a href="#" style="color:var(--accent);font-weight:700;text-decoration:none">Читать далее →</a>
+        </div>
+
+        <div class="card">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1462332420958-a39f3e6a4c1f?auto=format&fit=crop&w=800&q=60')"></div>
+          <h3>Запуск ракеты — прямой эфир</h3>
+          <p>Следите за трансляцией запуска в нашем разделе видео. Начало в 14:00 UTC.</p>
+          <a href="#" style="color:var(--accent);font-weight:700;text-decoration:none">Смотреть →</a>
+        </div>
+      </section>
+
+      <section id="gallery" class="gallery" style="margin-top:8px">
+        <div class="big card">
+          <div style="width:100%">
+            <h3>Галерея изображений</h3>
+            <p style="color:var(--muted)">Высокое разрешение, снимки с орбиты и с посадочных модулей.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+              <div style="height:90px;border-radius:6px;background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=60');background-size:cover"></div>
+              <div style="height:90px;border-radius:6px;background-image:url('https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?auto=format&fit=crop&w=600&q=60');background-size:cover"></div>
+              <div style="height:90px;border-radius:6px;background-image:url('https://images.unsplash.com/photo-1517976487492-9d3d1bcbf5e6?auto=format&fit=crop&w=600&q=60');background-size:cover"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3D-модели</h3>
+          <p style="color:var(--muted)">Интерактивный предпросмотр моделей космических аппаратов. Нажми и вращай.</p>
+
+          <!-- model-viewer: пример 3D (использует внешнюю модель) -->
+          <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" alt="astronaut" auto-rotate camera-controls ar ios-src="" shadow-intensity="1" exposure="1"></model-viewer>
+
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a class="btn ghost" href="#">Скачать GLB</a>
+            <a class="btn ghost" href="#">Подробнее</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="missions" style="margin-top:20px">
+        <h2 style="margin:0 0 12px">Миссии и проекты</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div class="card"><h3>Лунный орбитёр</h3><p class="muted">Анализ поверхности, картирование минералов.</p></div>
+          <div class="card"><h3>Марсианский ровер</h3><p class="muted">Пробные образцы и доставка данных.</p></div>
+          <div class="card"><h3>Технологии запуска</h3><p class="muted">Разработка многоразовых ускорителей.</p></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div style="max-width:60%">
+          <strong>Space Agency</strong> — Образец сайта, похожий на публичный сайт исследовательского агентства. <div style="color:var(--muted);margin-top:6px">Не используйте название или логотип настоящего агентства без разрешения.</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">© 2025 Space Agency — Все права защищены</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Небольшая интерактивность: превью карточек и обработчики
+    document.querySelectorAll('.card a').forEach(a=>{a.addEventListener('click', e=>{e.preventDefault();alert('Эта ссылка — демо. Замените на реальную страницу.');})});
+
+    // simple responsive adjustments
+    const mv = document.querySelector('model-viewer');
+    if(mv){ mv.addEventListener('click', ()=> console.log('Model clicked')) }
+  </script>
+</body>
+</html>
